@@ -3,25 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>梁迪臻 · Apex-Agent：一条会说话的黑匣子轨迹</title>
-<meta name="description" content="梁迪臻，Apex-Agent 作者。起点不是让智能体更聪明，而是让它说的话能被验证：Temporal 执行权威、可复算的评测台账、会变红的守卫，和一个知道自己停在哪的诚实面。">
+<title>梁迪臻 · AI 工程师 × AI 产品经理</title>
+<meta name="description" content="梁迪臻，Monash 计算机科学学士，求职意向 AI 工程师 / AI 产品经理。做长任务 Agent 运行时与产品：可验证的系统，可交付的产品。附简历、介绍片与在线体验入口。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* persona home additions —— 沿用主设计系统 token */
+.role-line{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.role-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;border:1px solid var(--line-strong);color:var(--text-soft)}
+.role-chip.engineer{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.role-chip.product{border-color:rgba(111,191,178,.38);color:var(--teal);background:var(--teal-soft)}
+.entry-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+.entry{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:border-color .18s ease,transform .18s ease}
+.entry:hover{border-color:var(--accent-line);transform:translateY(-2px)}
+.entry .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.entry .v{font-size:16px;font-weight:600;margin-top:7px;color:var(--text)}
+.entry .d{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.6}
+.entry .arrow{float:right;color:var(--accent);font-size:13px}
+.track-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.track{padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.track .tag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.track.eng .tag{color:var(--accent)}.track.pro .tag{color:var(--teal)}
+.track h3{font-size:21px;margin:10px 0 14px}
+.track ul{margin:0;padding-left:18px;color:var(--text-soft);font-size:14px;line-height:1.85}
+.track li+li{margin-top:8px}
+.metric-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.metric{padding:18px 16px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.metric .n{font-family:var(--mono);font-size:24px;font-weight:600;color:var(--accent)}
+.metric .l{font-size:12.5px;color:var(--muted);margin-top:6px}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.work{padding:20px;border-left:2px solid var(--accent-line);background:var(--bg-soft)}
+.work b{display:block;font-size:14.5px;margin-bottom:6px}
+.work span{font-size:13px;color:var(--muted);line-height:1.75}
+.cta-strip{margin-top:34px;padding:26px;border:1px solid var(--accent-line);border-radius:14px;background:var(--accent-soft);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.cta-strip p{font-size:15px;color:var(--text-soft);max-width:60ch}
+.cta-strip .btn{white-space:nowrap}
+/* 首屏信息不做延迟淡入，避免静态/慢设备下不可读 */
+.trace-body .trow{opacity:1;transform:none;animation:none}
+@media(max-width:820px){.entry-grid,.track-grid,.work-grid{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:clamp(34px,8vw,48px)}}
+</style>
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html"><span class="dot"></span> 梁迪臻 <span class="sub">APEX-AGENT · LIVE</span></a>
+    <a class="brand" href="index.html"><span class="dot"></span> 梁迪臻 <span class="sub">AI ENGINEER × PM</span></a>
     <nav class="nav">
       <a href="index.html" class="active">主页</a>
-      <a href="production.html">生产设施</a>
+      <a href="production.html">技术档案</a>
       <a href="deploy.html">部署</a>
       <a href="optimize.html">优化</a>
       <a href="eval.html">评测</a>
       <a href="lessons.html">心得</a>
+      <a href="https://dizhenliang.github.io/assets/resume-engineer.pdf">工程师简历</a>
       <a href="#contact" class="cta">联系</a>
     </nav>
   </div>
@@ -31,218 +67,138 @@
   <section class="hero">
     <div class="wrap grid">
       <div>
-        <div class="eyebrow">一个人 · 八个月 · 一台带黑匣子的设施</div>
-        <h1>它说任务<br>跑完了。我<span class="em">没信</span>。</h1>
-        <p class="lede">我做 Apex-Agent 的起点不是"让智能体更聪明"，而是"让它说的话能被验证"。一个跑完长任务的 agent 会告诉你它交付了三个文件——而仓库里一个字节都没变。这套设施就是为了对付这句话：执行交给不会说谎的权威，判分交给会变红的守卫，结论交给能被我自己复算的脚本。</p>
+        <div class="eyebrow">梁迪臻 · Monash CS · 求职中</div>
+        <div class="role-line">
+          <span class="role-chip engineer">AI 工程师</span>
+          <span class="role-chip product">AI 产品经理</span>
+        </div>
+        <h1>把「做完了」<br>变成<span class="em">可验证</span>的交付。</h1>
+        <p class="lede">我做长任务 Agent 运行时，也做它背后的产品结构。工程上关心执行权威、确定性重放、并发写入的唯一口径；产品上关心用户能不能看见进度、在关键处插入判断、拿到能验收的交付。中间那条线是评测——没有可复算判据，两边的结论都站不住。</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#story">读这条轨迹 →</a>
-          <a class="btn btn-ghost" href="eval.html">看它怎么取证</a>
+          <a class="btn btn-primary" href="https://dizhenliang.github.io/assets/resume-engineer.pdf">看工程师简历 →</a>
+          <a class="btn btn-ghost" href="https://dizhenliang.github.io/assets/resume-pm.pdf">产品经理简历</a>
+          <a class="btn btn-ghost" href="https://dizhenliang.github.io/assets/apex-agent-promo.mp4">介绍片 79.8s</a>
         </div>
       </div>
-      <div class="trace" aria-hidden="true">
-        <div class="trace-head"><span>BLACK BOX</span><span class="live"><i></i>RECORDING</span></div>
+      <div class="trace" aria-label="求职意向与快速入口">
+        <div class="trace-head"><span>PROFILE / 求职意向</span><span class="live"><i></i>OPEN TO WORK</span></div>
         <div class="trace-body">
-          <div class="trow"><span class="idx">01</span><span class="act">不信</span><span class="detail">自我陈述不算证据</span><span class="st ok">done</span></div>
-          <div class="trow"><span class="idx">02</span><span class="act">授权</span><span class="detail">Temporal 重放 · 幂等键</span><span class="st ok">done</span></div>
-          <div class="trow"><span class="idx">03</span><span class="act">取证</span><span class="detail">守卫会变红 · 数字可复算</span><span class="st ok">done</span></div>
-          <div class="trow now"><span class="idx">04</span><span class="act">反噬</span><span class="detail">它抓到我四次</span><span class="st run">running</span></div>
-          <div class="trow"><span class="idx">05</span><span class="act">未竟</span><span class="detail">41 格从未执行</span><span class="st">queued</span></div>
+          <div class="trow"><span class="idx">01</span><span class="act">身份</span><span class="detail">AI 工程师 × AI 产品经理</span><span class="st ok">dual</span></div>
+          <div class="trow now"><span class="idx">02</span><span class="act">主线</span><span class="detail">Apex-Agent · 长任务 Agent 运行时</span><span class="st run">2026</span></div>
+          <div class="trow"><span class="idx">03</span><span class="act">前序</span><span class="detail">蔡司光学 · 质量数据分析平台</span><span class="st ok">2025</span></div>
+          <div class="trow"><span class="idx">04</span><span class="act">学历</span><span class="detail">Monash University · CS 学士</span><span class="st ok">done</span></div>
+          <div class="trow"><span class="idx">05</span><span class="act">作品</span><span class="detail">简历 PDF · 介绍片 · 现场体验</span><span class="st">links</span></div>
         </div>
-        <div class="trace-foot"><span>act 04 / 05</span><span>◎ 失败即轨迹</span></div>
+        <div class="trace-foot"><span>base · 国内</span><span>邮件 / GitHub 可直接联系</span></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="entry-grid">
+        <a class="entry" href="https://dizhenliang.github.io/assets/resume-engineer.pdf">
+          <span class="arrow">↗</span><div class="k">01 · Resume</div><div class="v">AI 工程师简历</div>
+          <div class="d">多智能体运行时 / AI Infra / 评测体系，一页版 PDF。</div>
+        </a>
+        <a class="entry" href="https://dizhenliang.github.io/assets/resume-pm.pdf">
+          <span class="arrow">↗</span><div class="k">02 · Resume</div><div class="v">AI 产品经理简历</div>
+          <div class="d">看得见 / 插得进 / 验得了，一页版 PDF。</div>
+        </a>
+        <a class="entry" href="https://dizhenliang.github.io/assets/apex-agent-promo.mp4">
+          <span class="arrow">↗</span><div class="k">03 · Film</div><div class="v">Apex-Agent 介绍片 · 79.8s</div>
+          <div class="d">1920×1080 / 30fps，全代码自绘产品界面，带 BGM/SFX。</div>
+        </a>
+        <a class="entry" href="https://apexagent.cc.cd">
+          <span class="arrow">↗</span><div class="k">04 · Live</div><div class="v">现场体验 apexagent.cc.cd</div>
+          <div class="d">需登录、国内需代理；控制台当前空态，产品形态以介绍片为准。</div>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="story">
+  <section class="section">
     <div class="wrap">
       <div class="section-head reveal">
-        <div><div class="overline">The Spine / 一条线</div><h2>这不是一份功能清单，是一次转弯。</h2></div>
-        <p class="note">四幕。每一幕的每个数字都能当场复算，取证口径收在正文下面的「证据」抽屉里——正文负责让人读下去，抽屉负责让人问到底。</p>
+        <div><div class="overline">Two tracks / 双轨</div><h2>同一个判断，两种身份。</h2></div>
+        <p class="note">工程和产品不是两份简历的措辞差异，是同一条原则落在不同层面：可验证性优先于自述。</p>
       </div>
+      <div class="track-grid">
+        <article class="track eng reveal">
+          <div class="tag">Track 01 · Engineer</div>
+          <h3>AI 工程师</h3>
+          <ul>
+            <li>执行权威唯一：Temporal Workflow 是唯一事实源，崩溃后可确定性重放。</li>
+            <li>写入口唯一：看板 / 轨迹 / 会话树是派生投影，由 Activity 单写入口产生。</li>
+            <li>判活只认取活线程心跳，端口在听不算活着；fail-closed 而非回退。</li>
+            <li>评测跑前锁口径、跑后逐格复算，重复计数按「任务 × 臂 × 批次」去重。</li>
+          </ul>
+        </article>
+        <article class="track pro reveal">
+          <div class="tag">Track 02 · Product</div>
+          <h3>AI 产品经理</h3>
+          <ul>
+            <li>看得见：需求进看板、进度浮灵动岛、成品落画布，状态与证据分开放。</li>
+            <li>插得进：人工批准做成显式授权面，粒度停在需要人的那几步。</li>
+            <li>验得了：交付是事务不是写文件，agent 自述「做完了」不作为验收依据。</li>
+            <li>执行策略先省着跑，判断错了再升级，不为每次都上重推理买单。</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
 
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><div class="overline">Selected work / 代表作</div><h2>两段经历，一个方法论。</h2></div>
+        <p class="note">Apex-Agent 仓库保持私有；这里公开的是可核验的架构事实、产品形态与介绍片。</p>
+      </div>
       <div class="story reveal">
-
         <article class="beat">
-          <div class="beat-rail"><b>I</b>不信任</div>
+          <div class="beat-rail"><b>I</b>2026</div>
           <div>
-            <h3>问题不是它跑不完，是它报完成。</h3>
+            <h3>Apex-Agent · 长任务 Agent 运行时与评测体系</h3>
             <div class="prose">
-              <p>第一批长任务跑下来，最刺眼的不是失败，是<em>成功的样子</em>：agent 在最后一轮写了一段漂亮的交付说明，状态机记成 <code>final</code>，评分给了分。我去看工作区——文件是空的。它没有撒谎的动机，它只是<strong>没人要求它为自己说的话负责</strong>。</p>
-              <p>所以第一刀不砍在模型上，砍在契约上：宣称有交付物而写入台账里零落盘，就不许报成功。这条后来变成评测里最硬的一格——不是提示词里多写一句"请诚实"，是<strong>结构上不给它说谎的位置</strong>。</p>
-              <p>同一条逻辑往外推，就推到了整个系统的形状：既然自我陈述不可信，那"发生过什么"必须由一个不依赖陈述者的东西来定。</p>
-            </div>
-            <details class="evi">
-              <summary>证据 · 落盘强制门与它的来历</summary>
-              <div class="evi-body">
-                <p>final 阶段四道残片守卫（截断 / 空证据 / 错位锚点 / 越界分数）断掉「假 final → 零落盘 → reward 0」连锁；交付清单与落地审计（landing audit）<strong>共用同一套路径解析</strong> ⇒ 门与审计永不漂移。评测面实测：<strong>无落盘一票否决 0 分</strong>，破坏性重写封顶 <span class="n">0.5</span>。</p>
-                <p>代价与被抓住的样本也是量出来的：复审失控取证到 cell 级（<code>dp-008/c</code> reviewer 162 轮里 <strong>86 轮</strong> deny/replay 且零升级出口）；复审轮帽 <code>REREVIEW_CEILING=32</code>，实测识别 <span class="n">16/76</span> 个 reviewer ≥60 轮的失控样本，<strong>纳入治理口径但不剔除</strong>——真实失败样本要留着。</p>
-                <p>结构强制优于提示词祈祷的方法论见<a href="lessons.html">心得</a>。</p>
+              <p>从零搭的一套会说话的黑匣子：执行交给不会说谎的权威，判分交给会变红的守卫，结论交给能自己复算的脚本。工程侧、产品侧与评测侧的做法见上方双轨；下面五个技术档案页逐条展开取证。</p>
+              <div class="metric-grid">
+                <div class="metric"><div class="n">1,211</div><div class="l">提交数 · git rev-list</div></div>
+                <div class="metric"><div class="n">258,283</div><div class="l">自研代码行数 · 单遍求和</div></div>
+                <div class="metric"><div class="n">61</div><div class="l">API 路由</div></div>
+                <div class="metric"><div class="n">162</div><div class="l">测试文件</div></div>
+                <div class="metric"><div class="n">76</div><div class="l">守卫条数</div></div>
               </div>
-            </details>
+              <p style="margin-top:14px"><sub>口径：git 在工作区 HEAD 复算，2026-11-02；数字带口径是因为口径比数值更要紧。</sub></p>
+            </div>
+            <div class="actions" style="margin-top:20px">
+              <a class="btn btn-ghost" href="production.html">生产设施 →</a>
+              <a class="btn btn-ghost" href="eval.html">评测全流程</a>
+              <a class="btn btn-ghost" href="https://dizhenliang.github.io/assets/apex-agent-promo.mp4">看介绍片</a>
+            </div>
           </div>
         </article>
-
         <article class="beat">
-          <div class="beat-rail"><b>II</b>交给权威</div>
+          <div class="beat-rail"><b>II</b>2025</div>
           <div>
-            <h3>把"发生了什么"交给一个会重播的东西。</h3>
+            <h3>蔡司光学 · 端到端质量数据分析平台</h3>
             <div class="prose">
-              <p>执行权威我选了 Temporal，不是因为它时髦，是因为它回答了我唯一关心的问题：<em>崩溃之后，系统还记不记得真实发生过什么</em>。它的 History 可以重放，所以副作用恰好一次、重复投递被幂等键吸收、长任务靠 <code>continueAsNew</code>（续跑）而不是靠运气。</p>
-              <p>顺手做了一次减法。队列层我评估过 <code>bullmq</code>（Redis 上的任务队列），最终<strong>没有采用</strong>——但它的名字在我自己的简历和面经里活了两个月，写成"承载派发"。2026-11-03 我按调用方计数把它从文档里清了个干净：<code>src/</code> 里 <code>bullmq</code> 命中数为 <strong>0</strong>，那个手写的 Redis Streams 完成队列调用方也是 <strong>0</strong>。Redis 一条能力都没动，只是回到它真正在做的事：缓存、限流、会话、凭证池、分布式锁、跨进程缓存失效。</p>
-              <p>至于 PG，它被从"事实源"降级成"可以从 History 重建的读模型"，并且用四层卡口把唯一的写口锁死在一个文件里。<strong>绿只等于"没有字面量越权写"，不等于"已证明安全"</strong>——这句话我写进注释和 runbook，因为盲点也得是公开的。</p>
+              <p>数据分析工程师。从光学量测数据到可追溯的质量分析链路——这段经历给了我一直到现在还在用的习惯：<strong>先定计数法，再写结论</strong>。它后来在 Apex-Agent 的评测口径上反复兑现：同范围单遍求和和 <code>wc -l | tail -1</code> 能差出三倍，不先说清怎么数，数字就没有意义。</p>
             </div>
-            <details class="evi">
-              <summary>证据 · 三层分治与单写权威（可当场追问）</summary>
-              <div class="evi-body">
-                <p><strong>入口</strong>：<code>harness-bridge.publishTask</code> → <code>dispatchIngress</code>（默认拒绝白名单，唯一接入点）→ <code>startWorkflowIdempotent</code>，<strong>无中间队列中转</strong>；Temporal 不可达则 fail-closed，不回退 PG。task queue（任务队列）<code>apex-orchestrator</code> / <code>apex-side-effects</code> 即传输 + 执行层。</p>
-                <p><strong>调度面</strong>：平台 cron <strong>没有进程内守护</strong>，执行面就是 Temporal Schedule——<code>automation-scheduler.ts:224</code> <code>client.schedule.create</code>，action 指向 <code>apexCronJobRun</code>。2026-11-03 无 Docker 实测 worker 起来即 <span class="n">automation schedule reconcile: synced=1/1</span>。</p>
-                <p><strong>单写</strong>：TC-11 四层卡口 = 字面量/行扫描（正则命中 <code>INSERT INTO|UPDATE (session_tree|activity_results)</code>，出现在 <code>projection/sync.ts</code> 之外即红）+ import 边界扫描 + 运行时 fail-closed + worker 在场校验；<span class="n">5 个</span>故障注入测试串跑（41 处断言）。</p>
-                <p><strong>Kafka 的诚实位置</strong>：代码、compose、pm2 三条腿齐，但门在 <code>harness-bridge.ts:27-28</code> 要求 <code>KAFKA_INGRESS_ENABLED==="true"</code> <em>且</em> <code>KAFKA_INGRESS_MODE==="kafka"</code>，实测 <code>.env</code> 里 <code>grep KAFKA</code> <strong>零命中</strong> ⇒ 生效路径仍是直连，今天是旁路而非链路。<strong>2026-11-06 复算：「能翻成 on 之前必须先兑现」的三条硬前提已全部进 tip</strong>——① 生产侧真 fail-closed（此前 broker 挂了照样返回成功 ack）与 ③ 三段式编排进默认拒绝白名单 + 命令面腿同进 <code>f2e7dbc8</code>；② 派生投影表 <code>projection_activity_results</code> 建表 runbook 进 <code>64d6ed85</code>；守卫文件 <code>4cca6da8</code>。<code>tests/kafka-production-readiness.test.ts</code> 现 <span class="n">442</span> 行 / <span class="n">46</span> 处断言（HEAD 与工作树一致，<code>git show HEAD:tests/kafka-production-readiness.test.ts | wc -l</code> 复算）。边界写在 <code>docs/kafka-runbook.md</code> §7，含一条被探针证伪的自拟理由。</p>
-                <p><strong>人在环信号</strong>：<code>humanApproval</code>（<code>planExecuteReview.ts:92</code>）与 <code>agentHumanApproval</code>（<code>agentLoop.ts:79</code>）在 <code>src/</code> <strong>零发送方</strong>——全仓唯一的 <code>handle.signal(</code> 在测试夹具里。处理器定义了，没人按。</p>
-              </div>
-            </details>
           </div>
         </article>
-
-        <article class="beat">
-          <div class="beat-rail"><b>III</b>反噬</div>
-          <div>
-            <h3>这套标准回过头，抓到我四次。</h3>
-            <div class="prose">
-              <p>这是我最想让人看的部分，因为前面两幕说的是工程能力，这一幕说的是<strong>它对我也不留情面</strong>。四次里两次是我发布的数字，一次是我以为在跑其实根本没跑的东西，还有一次是文档活得比代码久。</p>
-              <div class="pull">台账写了 206 行，我说过「76/76 全有判分、零缺口」。按「任务 × 臂 × 批次」去重，只剩 81 个格子——重复率 154.3%。<cite>我数了行，宣布了格子，中间漏了去重</cite></div>
-              <p>第二次是路由押的那一格。原文引用「+0.17，唯一实测正例」，出自一份<strong>已经不在仓库里</strong>的批次报告。我用现台账独立复算，得 <strong>+0.083（n=6 配对，p=0.625）</strong>——没过大显著性；而代价是实测的：注入 planner/reviewer 后 treatment 臂 prompt token <strong>+71%</strong>。引用作废，代码注释和对外文案同步改掉。这一幕的口径只有一句：<em>机制被证明在跑，效果没有被证明。</em></p>
-              <p>第三次最险。我一直以为 worker（取活的进程）在跑，因为 <code>:7233</code> 端口在听。2026-11-03 判活脚本给我的是 <span class="n">pollers=0</span>（零个取活线程）——workflow 全在静默排队等超时。查下去是个真断：一个 workflow 侧的 import 在打包时被 outbase（打包基准目录）抬出一级，指向了一个<strong>从来没被写过的目录</strong>，于是 worker 构建自那个提交之后就一直是坏的。修完之后同一道门变成 <span class="n">pollers=1, pollers=1</span>。从这次起我定了条铁律：<em>端口在听不是活着，判活只认 pollers。</em>傍晚又给它补了一层——同一个端口可以有<strong>两个听众</strong>：公网位由 Docker 转发容器，环回位随时间换主人（跑 temporal 测试时会被 <code>@temporalio/testing</code> 的临时 dev server 抢走，环回优先）。所以判活除了认 pollers，还要认<strong>读数那一刻环回位的持有人</strong>（<code>netstat</code> 取 pid → <code>tasklist</code> 认进程）。那一次持有人是 <code>wslrelay.exe</code>，同一时刻从宿主读到 <span class="n">2 个活 poller</span> —— 容器真的在取活，第一次拿到宿主侧的独立证据。</p>
-              <p>第四次就是上面那个 <code>bullmq</code>——注释、文档、我的简历都能声称它在服役，调用方计数说它不存在。<strong>注释只当线索，不当证据</strong>，这条现在写在方法论里。</p>
-            </div>
-            <details class="evi">
-              <summary>证据 · 四次的复算入口</summary>
-              <div class="evi-body">
-                <p>① <strong>台账</strong>：两份合计 <span class="n">206 行</span> → 去重 <span class="n">81 格</span>（主台账 198 行 = 76 格）；同批可配对 <span class="n">33 对</span>，门槛 60 对未达 ⇒ 只报方向信号。合并 meanΔ <strong>−0.015（11 胜 / 15 负 / 7 平）</strong>；分尺读数<strong>符号相反</strong>：DP 在人工判分尺 <strong>+0.153</strong>、在机器判分尺 <strong>−0.167</strong>。台账尚无运行标识列，4 / 81 个格子的两次运行塌缩成同一行。</p>
-                <p>② <strong>那一格</strong>：复算口径 = 按 任务×臂 去重取最新 seq + 精确符号翻转检验 + 取人工判分尺；权威分析文档另一口径 +0.150 / p=0.500 且自判"收益是单格伪影"。跨 judge 漂移：dp-007 双臂 ≤0.01，vm-018/c 低分端 +0.15（n=4，只报方向）。</p>
-                <p>③ <strong>worker</strong>：断点 <code>src/lib/temporal/workflows/agentLoop.ts:35</code>，引入提交 <code>a186bb16</code>，修复提交 <code>e62ed56c</code>（2026-11-03，只动 build 脚本 +9 行）；可行性先取证——被引的两个模块自身<strong>零 import</strong>（纯函数），且全仓 workflow 越出子树的 import <strong>只有这一条</strong>，所以补一个目录是完备解。</p>
-                <p>④ <strong>队列层</strong>：删除 <code>redis-completion-queue.ts</code>（252 行，<code>src/</code> 调用方 0）与误名的 <code>scripts/start-queue-worker.ts</code>、死键 <code>platform.queueEnabled</code>；提交 <code>ce322127</code>（21 文件 +71/−310），复核 <code>tsc</code> 退出 0、8 文件 80 测试通过。</p>
-              </div>
-            </details>
-          </div>
-        </article>
-
-        <article class="beat">
-          <div class="beat-rail"><b>IV</b>未竟</div>
-          <div>
-            <h3>我知道自己停在哪，并且把它写进正文。</h3>
-            <div class="prose">
-              <p>设施现在的真实形状是：<strong>执行面活着，判断面还在门槛外</strong>。要不要起一张工作座位，我已经写成纯函数（三选一：只答 / 维持 / 起新）并有测试；但那个判定<strong>除自身测试外没有生产消费方</strong>，起跑派发的函数 <code>dispatchProjectWorkers</code> 全仓零定义 ⇒ 还没有真 worker 被<strong>这条判定</strong>拉起。另有一条 2026-11-05 落地的 run 派发链已经在跑，两件事不能混成一句：入口 <code>route.ts:1019-1022</code> 真调 <code>dispatchRouterRun</code>（<code>src/lib/temporal/router/dispatch.ts:48</code>：先 <code>enqueueRouterRun</code> 落 PG 取权威性，再对每个 executor <code>signalWithStart</code> 唤醒 <code>apex-router-worker</code>，Temporal 不可用直接抛出即 fail-closed），执行侧用 PG 的 <code>FOR UPDATE SKIP LOCKED</code> 抢占 claim（<code>src/lib/temporal/router/queue.ts:147</code>）。按数据切流的两道门（<code>APEX_ROUTER_ASSESSMENT</code>／<code>APEX_ROUTER_SIDEBAR</code>）缺省 shadow（只记录、不改行为）；三段式那条生产入口路由 <code>APEX_TOPOLOGY_ROUTER</code> 代码缺省<strong>active</strong>（2026-11-06 复算，<code>topology-router.ts:150-156</code>），本机 <code>.env</code>／<code>.env.local</code>／docker-compose 均未 pin；评测侧 <code>scripts/paradigm-ab-router.ts:179</code> 仍是 shadow，动态路由 <span class="n">96%</span> 的任务仍走全拓扑——那个"预估省 43%"是影子读数，不是已实现收益。</p>
-              <p>配对数不足也有唯一根因，不好听但清楚：81 个任务里 <strong>41 个从未执行</strong>。而这一切此刻还压在一种依赖上——现场地址不可达。<em>2026-11-03</em> 同一天量了两次，结论不同：早间 Docker 引擎无响应、数据库端口连测三次拒连，我把根因记在宿主页面的地基（<em>要 4GB 的虚拟机，本机总量 7,103MB、实测可用 458MB</em>）；午后复测引擎已经活着（四个基础设施容器全 healthy），可用内存反而只剩 253MB——"内存不够所以栈起不来"于是只能算相关，不算证明。站点仍不可达，但断点换了位置：本机 Web 面（<code>:3000</code>）没起，到 Vercel（前端托管的边缘）的连接被重置。同一个地址、两次实测指着两个断点，所以我把它写成两次，而不是挑一次讲成故事。</p>
-              <p>我不打算把这些藏进脚注。一份只讲做成的简历，和一台只会报成功的 agent，是同一种病。</p>
-            </div>
-            <details class="evi">
-              <summary>证据 · 边界清单与口径（逐条可追）</summary>
-              <div class="evi-body">
-                <p><strong>未生效</strong>：动态路由 96% 影子模式，预估收益是影子读数；三段式 Plan-Execute-Review 自 2026-11-02 起由入口路由决定启不启动、两臂都有真实请求跑通，但它押的那格 +0.083 / p=0.625 未过显著性、代价 prompt token +71%、分档阈值 <code>T_SIMPLE=30</code> 未校准；planner→executor→reviewer 的<strong>写权</strong>拓扑仍只在评测 harness（<code>src/</code> 零调用），生产侧 reviewer 是只读座位；四范式引擎 <code>registry.json</code> 已入库但总开关默认 <code>enabled: false</code>；预注册 <code>k_per_task=3</code> 从未执行、<code>registration.json</code> 的 <code>locked_at</code> 仍是 <code>PRE-RUN</code> ⇒ 当前所有 p 值与 promote 级结论无效。</p>
-                <p><strong>结构收益 ≠ 线上收益</strong>：工作区三后端里默认执行路径仍是 <code>git-worktree</code>，overlay 只被评测 harness 直接消费，<code>resolveProvider</code> 与 agent-runtime 在 <code>src/</code>+<code>scripts/</code> <strong>零生产调用方</strong>。实测倍数（本地）：全链路 <span class="n">1,132ms vs 242,111ms（×214）</span>；空闲挂起运行时 2000 agent × 5 轮，idle 常驻 <span class="n">17.8 KiB/agent</span>、冷唤醒 <span class="n">72ms</span>，落盘态 idle RSS <span class="n">49.3MiB &lt; 63.7MiB 基线</span>、代价冷唤醒均值 <span class="n">8.36s</span>。同一批实测也量了反面：每次文件操作经容器 <code>exec</code> 中位 <span class="n">240ms</span>，宿主直读同一批文件中位 <span class="n">1ms</span> ⇒ 便宜的是建/拆，贵的是每一次访问。</p>
-                <p><strong>卫生项</strong>：台账写入仍是就地覆写（无锁、无 temp+rename），消费者可读到中间态，已列为待修；<code>:7233</code> 上现在挂的是评测用临时 dev server，不是生产 Temporal，别按端口臆断现场可达。</p>
-                <p><strong>守卫会长，而且同一个「条数」有三种口径</strong>，所以数值必须带日期与复算命令：2026-11-06 复算 <code>scripts/run-guards.mjs</code> 的 GUARDS 数组 <strong>HEAD 85 条 / 当日工作树 86 条</strong>（多的 1 条 <code>tests/temporal-router-plane.test.ts</code> 还在未提交状态）；元门禁 <code>guard-coverage</code> 是第三种口径（读源码文件的那条守卫，与 GUARDS 数组不同计数面）。⇒ 别人 clone 下来复算得到的是 <strong>85</strong>，对外只报这个数并注明在飞 1 条；<code>node scripts/run-guards.mjs --list | wc -l</code> = 86 是当前工作树读数。历史注脚：2026-11-03 同日工作树 77→78→79 三天连涨、元门禁报 78（79 里 1 条指向 <code>src/lib/platform/hitl.test.ts</code>，不在 <code>tests/</code> 下）——那一次 <code>guard-coverage</code> 曾被同工作树里另一会话的提交采到半写快照、报出假红（同一批守卫那一轮明明执行过它们），单跑立刻绿——所以清单红先复跑单文件，再谈改代码。仓内记录的最近一次全量实跑 67/68（那份记录时清单是 68 条——分母跟着清单长，两个数得一起看）。</p>
-              </div>
-            </details>
-          </div>
-        </article>
-
       </div>
     </div>
   </section>
 
-  <section class="section" id="facility">
+  <section class="section">
     <div class="wrap">
       <div class="section-head reveal">
-        <div><div class="overline">The Machine / 幕后的机器</div><h2>四幕背后，是一台能自己收口的机器。</h2></div>
-        <p class="note">故事讲的是一次次转弯，转弯能发生是因为底下有东西在兜。四块都能在源码里指到位置。</p>
+        <div><div class="overline">How I work / 工作方式</div><h2>五条会自我纠错的原则。</h2></div>
       </div>
-      <div class="cards reveal">
-        <div class="card">
-          <div class="k">01 / 飞轮</div>
-          <h3>失败不是事故，是下一轮的输入</h3>
-          <p>任务定义 → 隔离执行 → 跑完 → 独立评判 → 数据回流。评测里发现的假收敛，直接变成下一批的守卫项；判分自己也被判过——跨 judge 漂移量出来了就写进口径，不靠"应该没问题"。</p>
-          <div class="meta">38 任务 × 2 臂 = 76 条轨迹 · 台账去重后 81 格</div>
-        </div>
-        <div class="card">
-          <div class="k">02 / 隔离</div>
-          <h3>让代码无处可逃，也让评测碰不到生产</h3>
-          <p>智能体生成的代码跑在容器沙箱里，控制面默认 gVisor（runsc），runc / docker 备援，可选 E2B 微 VM。评测执行另走一条只读、限定 cwd、断网的 worktree 工具环——执行面与评判面天生分离。</p>
-          <div class="meta">执行 / 评判 两面分离</div>
-        </div>
-        <div class="card">
-          <div class="k">03 / 收口</div>
-          <h3>卡死、重复、静默错，各有专门的东西接住</h3>
-          <p>核心 run 靠重放 + 幂等键而不是盲重试；卡死由 claim TTL / 心跳陈旧 / 崩溃检测 + Temporal 超时收口，worker 另有 watchdog（看门狗）重拉。<strong>判活只认 pollers，不认端口</strong>——这条是 III 幕那次教训换来的。</p>
-          <div class="meta">26 项 judge 完整性守卫 · 85 条守门清单已入库可复算（HEAD，2026-11-06）· 熔断默认连续 2 次</div>
-        </div>
-        <div class="card">
-          <div class="k">04 / 可观测</div>
-          <h3>每条轨迹带批次 tag，异常不许安静</h3>
-          <p>Pushgateway 推指标、Prometheus 存时序、Langfuse 记 trace 与评分，三平面隔离所以批次互不串味。缺臂、污染样本触发 fail-loud（响亮失败）直接踢出，而不是留在台账里冒充结论。Grafana 面板已退役，采集与查询层保留。</p>
-          <div class="meta">可回放 · 可定位 · 可审计</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="branches">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div><div class="overline">Chapters / 五个章节</div><h2>顺着这条线往里走，有五段。</h2></div>
-        <p class="note">同一台机器的五个侧面。前四段的机制都标了源码位置，可以当场追问；最后一段只收与"用哪种方法"无关的经验——每条都能复算，或者已经变成一条会变红的守卫。</p>
-      </div>
-      <div class="branches reveal">
-        <a class="branch" href="production.html">
-          <div class="top"><span class="num">01 / PRODUCTION</span><span class="arrow">→</span></div>
-          <h3>生产级线上设施</h3>
-          <p>执行权威怎么保证副作用恰好一次、单写口怎么锁成红线、四条编排面怎么分清哪条实跑哪条 PoC，以及沙箱与熔断怎么兜底。第二幕的全部细节在这里。</p>
-          <div class="tags"><span class="tag">Temporal 执行权威</span><span class="tag">入口守卫 · TC-11</span><span class="tag">沙箱隔离</span></div>
-        </a>
-        <a class="branch" href="deploy.html">
-          <div class="top"><span class="num">02 / DEPLOY</span><span class="arrow">→</span></div>
-          <h3>部署与上线</h3>
-          <p>一条可重复的启动路径：锁文件安装、compose 分层、多环境档位、启动自报、灰度旗标随时回退。第二幕的落地面就在这——七步里有几步还靠我的手，我把它们逐个列出来，而不是写成一句「一键部署」。上线这件事，缺的部分比成的部分更有信息量。</p>
-          <div class="tags"><span class="tag">锁文件安装</span><span class="tag">compose 分层</span><span class="tag">灰度回退</span></div>
-        </a>
-        <a class="branch" href="optimize.html">
-          <div class="top"><span class="num">03 / OPTIMIZE</span><span class="arrow">→</span></div>
-          <h3>优化方案</h3>
-          <p>优化不是调参，是改结构：把工作区建拆从分钟级压进毫秒（×214），让空闲会话不占执行体（净成本≈0）。第三幕之后我把代价重新算了一遍——两笔账都同时量了反面代价，没写成无条件更快。</p>
-          <div class="tags"><span class="tag">工作区 ×214</span><span class="tag">空闲净成本≈0</span><span class="tag">反面代价</span><span class="tag">零生产调用方</span></div>
-        </a>
-        <a class="branch" href="eval.html">
-          <div class="top"><span class="num">04 / EVALUATION</span><span class="arrow">→</span></div>
-          <h3>数据管线 → 产品评测全流程</h3>
-          <p>评测不是打分，是把任务跑成产品：7 步流水线、预注册协议、五种范式按产品场景选、评判准确性守卫，以及 proxy（代理指标）与真值的口径差别。第一幕那句「它说跑完了」就是在这儿被判错的，第三幕数错行也发生在这页的数据上——所以尺要先能量自己。</p>
-          <div class="tags"><span class="tag">7 步流水线</span><span class="tag">预注册</span><span class="tag">评判准确性</span></div>
-        </a>
-        <a class="branch wide" href="lessons.html">
-          <div class="top"><span class="num">05 / LESSONS</span><span class="arrow">→</span></div>
-          <h3>实操经验与心得 · 范式无关</h3>
-          <p>换任何方法、换任何项目都成立的那部分：计数三固定、就地覆写的现场实证、守卫自己也要被改坏一次、结构强制优于提示词祈祷、门槛预注册、调用方计数取证法。第三幕的教训沉淀在这，第四幕那张还没做完的清单也在这。</p>
-          <div class="tags"><span class="tag">可复算</span><span class="tag">断言要能变红</span><span class="tag">口径 &gt; 数值</span></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="facts">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div><div class="overline">Ledger / 账</div><h2>四个数，和它们各自的口径。</h2></div>
-        <p class="note">数字大不如数字真。每一个都能在仓库里复算，口径写清楚——口径比数值更要紧，这一点本身就是这条轨迹的一部分。</p>
-      </div>
-      <div class="facts reveal">
-        <div class="fact"><div class="v">1,295</div><div class="l">次提交（<code>git rev-list --count HEAD</code>，2026-11-06 复算）</div></div>
-        <div class="fact"><div class="v">269,540</div><div class="l">行自研代码（src+tests+scripts，1,084 个文件，单遍求和）</div></div>
-        <div class="fact"><div class="v">38<span class="u">×</span>2</div><div class="l">任务 × 臂 = 76 条轨迹（台账去重后 81 个格子）</div></div>
-        <div class="fact"><div class="v">85</div><div class="l">条守门清单<strong>已入库</strong>（HEAD 的 <code>run-guards.mjs</code> GUARDS 数组可复算；当日工作树 86 条，多 1 条未提交的 <code>tests/temporal-router-plane.test.ts</code>，2026-11-06 实测）</div></div>
-      </div>
-      <div class="rows reveal" style="margin-top:22px">
-        <div class="row"><div class="rk">口径</div><div class="rv">1,295 是提交数不是任务数，真实跑过的唯一任务 38 个。代码行数不等于测试执行次数：git 跟踪的测试文件 <strong>168</strong> 个（<code>*.test.ts/.tsx/.mts</code>，2026-11-03 复算）、用例声明 1,050 条（按行首 <code>it(</code>/<code>test(</code> 计数，换定义就不是同一个数）、API 路由 61 个。行数必须单遍求和——<code>xargs wc -l | tail -1</code> 会把清单拆批、每批各打一个 total，同一范围实测只剩 71,506。</div></div>
-        <div class="row"><div class="rk">别信大数</div><div class="rv">这一栏里的每个数都有日期和复算命令，因为「没有口径」这件事我自己犯过（见第三幕）。守卫清单会长，所以带日期比带数值有用。</div></div>
+      <div class="work-grid">
+        <div class="work reveal"><b>断言要能变红</b><span>守卫写完必做「红证」：在源码副本上做八种改坏，逐条观察到变红才算过。永远不会失败的断言不是测试，是装饰。</span></div>
+        <div class="work reveal"><b>结构强制 &gt; 提示词祈祷</b><span>写路径收敛在单文件，静态检查可证伪、零运行时成本；「请诚实」不构成契约。</span></div>
+        <div class="work reveal"><b>注释只当线索，不当证据</b><span>判断「真的在跑」只认调用方计数；src 零调用、触发点为零，注释写着「每 30s 在跑」也不算接线。</span></div>
+        <div class="work reveal"><b>数字先定计数法，再写文档</b><span>同一范围单遍求和 258,283 行，wc -l | tail -1 只剩 71,506；台账 206 行不等于 206 个结论，去重后 81 格。</span></div>
+        <div class="work reveal"><b>诚实面对统计效力</b><span>每个范式只有 6–7 对配对样本，是方向性信号不是可推广结论；没有样本量支撑的结论宁可不报。</span></div>
+        <div class="work reveal"><b>不打断在飞任务</b><span>架构调整基于已完成成果增量对齐；M7 历史轨迹方言别名不可变，评测批次在飞时不改工具面。</span></div>
       </div>
     </div>
   </section>
@@ -250,13 +206,19 @@
   <section class="section" id="contact">
     <div class="wrap">
       <div class="section-head reveal">
-        <div><div class="overline">Contact / 联系</div><h2>如果你也在管一类会谎报完成的系统。</h2></div>
-        <p class="note">聊轨迹、聊评测、聊怎么让一套系统连作者本人都不放过——都欢迎。带上链接和上下文，直接说事。</p>
+        <div><div class="overline">Contact / 联系</div><h2>想聊工程，或者聊产品，都可以。</h2></div>
+        <p class="note">Apex-Agent 是私有仓库，不公开代码；架构、评测与产品形态可当面交流或看介绍片。</p>
       </div>
-      <div class="rows reveal">
-        <div class="row"><div class="rk">GITHUB</div><div class="rv"><a href="https://github.com/DizhenLiang" style="color:var(--accent)">github.com/DizhenLiang</a> · Apex-Agent 的源码与轨迹（代码仓未公开，公网证据层是这个主页）</div></div>
-        <div class="row"><div class="rk">EMAIL</div><div class="rv">liangdizhen@qq.com</div></div>
-        <div class="row"><div class="rk">OPEN TO</div><div class="rv">智能体基础设施 · 评测体系 · 长任务系统的工程化落地</div></div>
+      <div class="cta-strip reveal">
+        <p><strong style="color:var(--text)">求职意向：AI 工程师 / AI 产品经理。</strong> 简历、介绍片、现场体验入口都在本页顶部；长期写下的技术档案在上方五个展开页。</p>
+        <a class="btn btn-primary" href="mailto:liangdizhen@qq.com">liangdizhen@qq.com →</a>
+      </div>
+      <div class="links" style="display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;font-size:14px;color:var(--muted)">
+        <a href="https://github.com/DizhenLiang">GitHub @DizhenLiang</a>
+        <a href="https://dizhenliang.github.io/assets/resume-engineer.pdf">工程师简历 PDF</a>
+        <a href="https://dizhenliang.github.io/assets/resume-pm.pdf">产品经理简历 PDF</a>
+        <a href="https://dizhenliang.github.io/assets/apex-agent-promo.mp4">介绍片</a>
+        <a href="https://apexagent.cc.cd">现场体验</a>
       </div>
     </div>
   </section>
@@ -265,20 +227,15 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="grid">
-      <div class="who"><strong>梁迪臻</strong> · Apex-Agent 作者 · 一个人，一套设施</div>
-      <div class="links"><a href="#story">这条轨迹</a><a href="production.html">生产设施</a><a href="deploy.html">部署</a><a href="optimize.html">优化</a><a href="eval.html">评测</a><a href="lessons.html">心得</a><a href="https://github.com/DizhenLiang">GitHub</a></div>
+      <div class="who"><strong>梁迪臻</strong> · AI 工程师 × AI 产品经理</div>
+      <div class="links"><a href="index.html">主页</a><a href="production.html">技术档案</a><a href="eval.html">评测</a><a href="lessons.html">心得</a><a href="https://github.com/DizhenLiang">GitHub</a></div>
     </div>
-    <div class="fine">轨迹不是日志，是证据。© 2026 梁迪臻</div>
+    <div class="fine">可验证优先于自述。© 2026 梁迪臻</div>
   </div>
 </footer>
 
 <script>
-(function(){
-  var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
-  els.forEach(function(e){io.observe(e)});
-})();
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});els.forEach(function(e){io.observe(e)});})();
 </script>
 </body>
 </html>
