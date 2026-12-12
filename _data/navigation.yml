@@ -1,0 +1,16 @@
+# Header navigation. Order here = order in the masthead.
+main:
+  - title: "项目"
+    url: /#projects
+
+  - title: "技术档案"
+    url: /production.html
+
+  - title: "评测"
+    url: /eval.html
+
+  - title: "简历"
+    url: https://dizhenliang.github.io/assets/resume-engineer.pdf
+
+  - title: "联系"
+    url: /#contact
