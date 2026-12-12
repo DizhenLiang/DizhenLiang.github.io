@@ -2,149 +2,248 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>梁迪臻 · AI 工程师 × AI 产品经理</title>
-<meta name="description" content="梁迪臻，Monash University 计算机科学学士，求职意向 AI 工程师 / AI 产品经理。代表作：长任务 Agent 运行时与评测体系、端到端质量数据分析平台。附简历、介绍片与技术档案。">
+<meta name="description" content="梁迪臻的个人主页：长任务 Agent 的运行时、评测与产品结构。把「做完了」变成可查询、可回放、可判断的事实。">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="masthead">
-  <div class="masthead__inner">
-    <a class="masthead__title" href="index.html">梁迪臻 · Dizhen Liang</a>
-    <nav class="masthead__nav" aria-label="主导航">
-      <a href="index.html" aria-current="page">主页</a>
-      <a href="production.html">生产设施</a>
-      <a href="deploy.html">部署</a>
-      <a href="optimize.html">优化</a>
-      <a href="eval.html">评测</a>
-      <a href="lessons.html">心得</a>
-      <a href="https://dizhenliang.github.io/assets/resume-engineer.pdf">简历</a>
-      <a href="#contact">联系</a>
+  <div class="wrap masthead__inner">
+    <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true">梁</span><span class="brand__name">梁迪臻</span><span class="brand__role">AI ENGINEER × PRODUCT MANAGER</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#judgments">判断</a>
+      <a href="#tracks">双轨</a>
+      <a href="#work">代表作</a>
+      <a href="#ledger">证据</a>
+      <a href="#method">方法</a>
+      <a href="#archive">档案</a>
+      <a class="nav__cta" href="https://dizhenliang.github.io/assets/resume-engineer.pdf">简历 ↗</a>
     </nav>
   </div>
 </header>
 
-<main class="page">
+<main id="top">
 
-  <!-- ============ sidebar ============ -->
-  <aside class="sidebar">
-    <svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="梁迪臻">
-      <circle cx="60" cy="60" r="60" fill="#eceff1"></circle>
-      <text x="60" y="76" text-anchor="middle" font-size="46" font-weight="600"
-            fill="#5a6268">梁</text>
-    </svg>
-
-    <h2 class="author__name">梁迪臻 · Dizhen Liang</h2>
-    <p class="author__bio">长任务 Agent 运行时与评测<br>AI 工程师 × AI 产品经理</p>
-
-    <ul class="author__meta">
-      <li><span class="ico" aria-hidden="true">◎</span><span>现居国内</span></li>
-      <li><span class="ico" aria-hidden="true">▤</span><span>Monash University · 计算机科学学士</span></li>
-      <li><span class="ico" aria-hidden="true">✉</span><span>liangdizhen@qq.com</span></li>
-    </ul>
-
-    <ul class="author__links">
-      <li><a href="mailto:liangdizhen@qq.com">Email</a></li>
-      <li><a href="https://github.com/DizhenLiang">GitHub</a></li>
-      <li><a href="https://dizhenliang.github.io/assets/resume-engineer.pdf">简历 · AI 工程师</a></li>
-      <li><a href="https://dizhenliang.github.io/assets/resume-pm.pdf">简历 · AI 产品经理</a></li>
-      <li><a href="https://dizhenliang.github.io/assets/apex-agent-promo.mp4">介绍片 · 79.8s</a></li>
-    </ul>
-  </aside>
-
-  <!-- ============ content ============ -->
-  <div class="page__content">
-
-    <section class="hero">
-      <p class="eyebrow">PROFILE / 个人主页</p>
-      <h1 class="page__title">把长任务 Agent 做成<br>可验证的系统与可交付的产品</h1>
-      <div class="page__intro">
-        <p class="page__lede">我是梁迪臻，Monash University 计算机科学学士，求职意向 <strong>AI 工程师 / AI 产品经理</strong>。工程侧重执行权威、崩溃后的确定性重放与并发写入的单一口径；产品侧重进度可见、在关键处可人工介入、交付可验收。把两条线连接起来的，是可复算的评测。</p>
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero__grid">
+      <div class="hero__main">
+        <p class="eyebrow">个人主页 / PROFILE · 2026</p>
+        <h1 id="hero-title">把「做完了」变成<br><em>可验证的交付。</em></h1>
+        <p class="hero__lede">我做长任务 Agent 的运行时，也做它背后的产品结构。两件事共用一条原则：智能体的自我陈述不算证据，状态权威、写入权限与判分权必须落在不依赖陈述者的那一层。</p>
+        <p class="hero__sub">求职意向：<strong>AI 工程师 / AI 产品经理</strong>　·　Monash University 计算机科学学士　·　现居国内</p>
+        <p class="hero__actions">
+          <a class="btn btn--solid" href="https://dizhenliang.github.io/assets/resume-engineer.pdf">工程师简历</a>
+          <a class="btn" href="https://dizhenliang.github.io/assets/resume-pm.pdf">产品经理简历</a>
+          <a class="btn" href="https://dizhenliang.github.io/assets/apex-agent-promo.mp4">介绍片 79.8s</a>
+          <a class="btn" href="https://github.com/DizhenLiang">GitHub</a>
+        </p>
       </div>
-      <p class="quick-links">
-        <a href="https://dizhenliang.github.io/assets/resume-engineer.pdf">工程师简历</a>
-        <a href="https://dizhenliang.github.io/assets/resume-pm.pdf">产品经理简历</a>
-        <a href="https://dizhenliang.github.io/assets/apex-agent-promo.mp4">介绍片 79.8s</a>
-        <a href="https://github.com/DizhenLiang">GitHub</a>
+      <aside class="hero__card" aria-label="身份速览">
+        <div class="hero__card-head"><span>身份速览</span><span class="mono">ID / 01</span></div>
+        <dl class="facts">
+          <div><dt>身份</dt><dd>AI 工程师 × AI 产品经理</dd></div>
+          <div><dt>主线</dt><dd>Apex Agent · 长任务 Agent 运行时与评测</dd></div>
+          <div><dt>前序</dt><dd>蔡司光学 · 质量数据分析平台</dd></div>
+          <div><dt>学历</dt><dd>Monash University · 计算机科学学士</dd></div>
+          <div><dt>联系</dt><dd><a href="mailto:liangdizhen@qq.com">liangdizhen@qq.com</a></dd></div>
+        </dl>
+        <p class="hero__card-foot">仓库保持私有。公开的是架构事实、介绍片与体验入口。</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 01 JUDGMENTS ============ -->
+  <section class="section wrap" id="judgments" aria-labelledby="judgments-title">
+    <div class="section-head">
+      <span class="section-head__idx mono">01</span>
+      <div><h2 id="judgments-title">三条贯穿始终的判断</h2><p>换项目、换模型、换方法都还成立的那部分。</p></div>
+    </div>
+    <div class="theses">
+      <article class="thesis">
+        <span class="thesis__no mono">Ⅰ</span>
+        <h3>陈述不等于证据</h3>
+        <p>「我做完了」是智能体的一句话，不能当验收。把交付做成终态之前的一道门：目标文件是否真落盘、受影响测试是否真跑过；不过就拒收，把客观发现回灌一轮自纠。门只出示证据，判分权留给独立的判分层。</p>
+      </article>
+      <article class="thesis">
+        <span class="thesis__no mono">Ⅱ</span>
+        <h3>两把尺不折成一把</h3>
+        <p>同一批格子，人工判分尺读出方向性正信号，机器判分尺读出反向符号——机器尺是落盘、类型检查、导出的二值否决门，测的是门，不是方法优劣。跨尺合池会把判分器差异算成效应，所以只报方向，不报总分。</p>
+      </article>
+      <article class="thesis">
+        <span class="thesis__no mono">Ⅲ</span>
+        <h3>先定计数法，再写结论</h3>
+        <p>同一范围单遍求和与分段求和能差出数倍；台账行数不等于评测格数，按「任务 × 臂 × 批次」去重后才是可比的单格。每个对外数字都带复算口径与日期，包括推翻自己已发布结论的那一处。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 02 TWO TRACKS ============ -->
+  <section class="section wrap" id="tracks" aria-labelledby="tracks-title">
+    <div class="section-head">
+      <span class="section-head__idx mono">02</span>
+      <div><h2 id="tracks-title">同一个判断，两种身份</h2><p>工程师与产品经理不是两份措辞不同的简历，是同一条原则落在不同层面。</p></div>
+    </div>
+    <div class="tracks">
+      <article class="track">
+        <div class="track__head"><span class="mono">TRACK 01 / ENGINEER</span><h3>把执行变成可重放的事实</h3></div>
+        <ul class="detail-list">
+          <li><strong>唯一执行权威</strong><span>确定性工作流是内核，流程内零 IO、零时钟；模型调用与 I/O 经 Activities 委托到独立副作用队列，崩溃后按历史确定性重放。</span></li>
+          <li><strong>唯一写口</strong><span>业务行的写权限收敛在一处，四层卡口依次是字面量扫描、导入边界、运行时 fail-closed、在场校验。</span></li>
+          <li><strong>两条队列分流</strong><span>确定性编排与含 I/O 的副作用分队列，慢模型不占决策槽；含写入的副作用最多执行一次，编排步允许重试。</span></li>
+          <li><strong>判活只认取活线程</strong><span>必需队列在 120 秒新鲜窗口内有线程刷新才算活着，实测 35–36 秒；端口在听不算。</span></li>
+        </ul>
+      </article>
+      <article class="track">
+        <div class="track__head"><span class="mono">TRACK 02 / PRODUCT</span><h3>把信任做成可使用的结构</h3></div>
+        <ul class="detail-list">
+          <li><strong>看得见</strong><span>状态回答「在哪一步」，回执回答「凭什么算完成」，两者分开放；任务被截断时直说回收旧跑、不自动重排，并给出下一步。</span></li>
+          <li><strong>插得进</strong><span>暂停的是执行而不是状态；批准与驳回写回同一条执行记录，事后可倒查是谁在哪一步放行；卡片给业务语言的问题与可执行选项。</span></li>
+          <li><strong>验得了</strong><span>产物先落隔离区，经落地、执行、验证、提交才进项目目录；生成文件按需求归档、可预览可检视，对话只是入口。</span></li>
+          <li><strong>代价写进引导</strong><span>agent 在用户机器执行、产物留在用户目录，代价是必须本机路径；这条取舍明示，不隐藏。</span></li>
+        </ul>
+      </article>
+    </div>
+    <p class="track-note"><span class="mono">SHARED JUDGMENT</span> 执行者不能给自己打分；产品侧把这条做成授权面与验收门，工程侧把它做成单一写口与确定性判分。</p>
+  </section>
+
+  <!-- ============ 03 WORK ============ -->
+  <section class="section wrap" id="work" aria-labelledby="work-title">
+    <div class="section-head">
+      <span class="section-head__idx mono">03</span>
+      <div><h2 id="work-title">代表作</h2><p>两段经历，同一个方法论：先定谁说了算，再谈算得多快。</p></div>
+    </div>
+
+    <article class="work">
+      <div class="work__meta"><span>2026.03 – 至今</span><span>作者</span><span>私有项目</span></div>
+      <h3 class="work__title">Apex Agent · 长任务 Agent 运行时与评测体系</h3>
+      <p class="work__abstract">给多智能体建可验证性基础设施：把「做完 / 变好」从自述改写成可复算判据。不可重放的执行，分数没有可比性。</p>
+
+      <div class="work__blocks">
+        <div class="block">
+          <h4>执行的权威与故障域</h4>
+          <p>确定性工作流是唯一执行权威，确定性 ID 作幂等键；PostgreSQL 是唯一持久化权威，业务行直写。有序业务结果走消息队列加持久化 outbox，失败必须重试；另一路只收可丢的观测副本，失败不改业务结果。缓存、限流、会话锁与跨实例去重由 Redis 承担，不做第二总线。</p>
+        </div>
+        <div class="block">
+          <h4>副作用与空闲成本</h4>
+          <p>执行内核零 IO 零时钟，只决定下一步；模型调用、工具读、转录、人工介入领取、边界判定与证据快照经 Activities 投到独立队列，两分钟超时、三次重试、一秒到三十秒退避。空闲流程由缓存上限逐出、事件历史落库、任意 worker 确定性重放三件原生机制承载，空闲驻留内存为零。</p>
+        </div>
+        <div class="block">
+          <h4>静默故障比失败更贵</h4>
+          <p>首跑 29 个执行单元里 26 个零产出，根因是协议方言被解析层静默丢弃。把评测端十余种方言规则抽成零 IO 转译共用件反哺生产，43 项守卫后归零。派单按观测升级：工具连败三次或步数耗尽且动过三个以上文件，中途升级为规划、执行、复审三段。</p>
+        </div>
+        <div class="block">
+          <h4>上下文是预算</h4>
+          <p>298 个技能全量预灌曾占 prompt 约 79%、模型停写文件。改为只放一条元技能做「先搜再加」，其余连名字表都不进 prompt，按需在沙箱里取；调用层写代码经工具自省，中间结果不进上下文，写操作交工作流恰好一次派发。</p>
+        </div>
+        <div class="block">
+          <h4>工作区复制由内核买断</h4>
+          <p>进程内 overlay 是路径视图、不是挂载，拦不住系统调用，shell 命令看不见它，回退真实工作树；内核 overlayfs 另做进程与草稿层隔离。挂载 28ms 对 64,864ms、全链 1.13s 对 242s，产物逐字节等价。354 个注册里 12 个幽灵须在挂载前解锁并清理，否则锁死。</p>
+        </div>
+        <div class="block">
+          <h4>并发与授权的两处判断</h4>
+          <p>决策步与写类慢 IO 拆两条队列，默认单 worker、扩容脚本上限三：同队列时一条挂死的写会拖死别人的决策。授权采用默认拒绝，策略缺失、畸形或外部失败一律拒绝；技能名先过正则白名单，读取按扫描索引定位而非在入参拼路径；代码执行跑在 Node 沙箱里，不给文件系统与进程能力，只读白名单加调用次数、墙钟、输出三重上限。</p>
+        </div>
+      </div>
+
+      <div class="ledger" id="ledger">
+        <div class="ledger__head"><span class="mono">EVIDENCE LEDGER</span><span>评测：跑前锁口径，跑后逐格复算</span></div>
+        <table class="ledger__table">
+          <thead><tr><th>主张</th><th>读数与口径</th><th>边界</th></tr></thead>
+          <tbody>
+            <tr><td>交付是事务</td><td>四道门：终态、落盘与导出保全、台账新鲜、假收敛；零落盘记 0 分，破坏性重写封顶 0.5</td><td>门只出证据，不参与评分</td></tr>
+            <tr><td>数据评测可回仓核验</td><td>30 数据集 / 8 组任务 / 58 组必现必不现字面串断言；四范式 56 条标准答案；五范式 × 20 任务全量覆盖</td><td>不符即在构建期失败</td></tr>
+            <tr><td>同一把尺才可比</td><td>人工判分尺 5 对 +0.214；机器判分尺 6 对 −0.167，其中 4 对两臂同判 0</td><td>不折成一把总分，不写「几胜几负」</td></tr>
+            <tr><td>判据跑前锁定</td><td>α=0.05 / 功效 0.8 / 效应 d≥0.5 / 目标 60 对；73 格 × 35 对配对</td><td>38 对未获晋升，失败样本留库</td></tr>
+            <tr><td>噪声必须单列</td><td>同轨迹两次判 PARTIAL / PASS，以确定性 reward 为准、judge 单独报；dp-007 +0.41</td><td>VM 范式 delta≈0 却最贵：5.68M prompt</td></tr>
+            <tr><td>换尺先过两道门</td><td>离线冒烟验接线、真 agent 实拉验端到端；本机重跑 50s / 68s，reward 1.0、零错误</td><td>各 1 trial，不写批量；机制在跑≠效果跑赢</td></tr>
+          </tbody>
+        </table>
+        <p class="ledger__metrics">工作区 HEAD 复算，2026-11-02：<span class="mono">1,211 commits · 258,283 LOC · 61 API routes · 162 test files · 76 guards</span></p>
+      </div>
+
+      <div class="boundary">
+        <span class="mono">BOUNDARY</span>
+        <p>仓库保持私有，欢迎邮件交流或索取演示。线上控制台需登录、国内需代理，当前为空态；产品形态以介绍片为准。路由臂预估省 43%（454 对 799 turns / 30 runs）是先验推算而非实测；16/76 格的复审超过 60 turns 列为治理样本，20 turns 评审硬帽仍是建议值。覆盖率 61 行 / 68 函数 / 68 分支 / 61 语句，棘轮每月加一；变异测试按需、不入必跑流水线。</p>
+      </div>
+
+      <p class="work__links">
+        <a href="https://dizhenliang.github.io/assets/apex-agent-promo.mp4">介绍片 79.8s ↗</a>
+        <a href="https://apexagent.cc.cd">在线体验（需登录）↗</a>
+        <a href="production.html">生产设施 →</a>
+        <a href="eval.html">评测方法 →</a>
       </p>
-    </section>
+    </article>
 
-    <section aria-labelledby="work">
-      <h2 id="work">代表性工作</h2>
+    <article class="work work--second">
+      <div class="work__meta"><span>2025.07 – 至今</span><span>蔡司光学有限公司</span><span>数据分析工程师</span></div>
+      <h3 class="work__title">端到端质量数据分析平台</h3>
+      <p class="work__abstract">把跨部门各算各的、不可追溯的质量报表，收敛为全公司单一事实来源的数据平台——与 Apex 里「谁说的话算数」是同一个问题，只是换了行业。</p>
+      <p>以 Cpk / Ppk 建立单一事实来源，集中定义计算逻辑、来源与血缘，再叠一层业务本体把各部门叫法收敛到同一口径；用 JSONB + GIN 的 Schema-on-Read 宽表替代固定表，新指标零停机入库。异步切片、向量化与分段归并让增量刷新只算新增，看板刷新从 10–20 分钟降到秒级、人工审查从分钟级降到秒级，覆盖百万级测量记录，落地在 ISO 13485 质量体系内。</p>
+      <p class="work__insight"><span class="mono">INSIGHT</span> 口径不一致不是技术问题，是权责问题——先定「谁的话算数」，再谈计算逻辑与性能。这条判断后来在 Apex 用另一种方式重做了一遍。</p>
+      <p class="work__links"><a href="https://dizhenliang.github.io/assets/resume-engineer.pdf">简历中的完整项目描述 ↗</a></p>
+    </article>
+  </section>
 
-      <article class="entry">
-        <p class="entry__eyebrow">2026.03 – 至今 · 私有项目 · 作者</p>
-        <h3 class="entry__title">Apex Agent · 长任务 Agent 运行时与评测体系</h3>
-        <p class="entry__abstract">给多智能体建可验证性基础设施：把「做完 / 变好」从自述改写成可复算判据。Temporal 为唯一执行权威、PostgreSQL 为可从 History 重建的投影；执行内核零 IO 零时钟，副作用经 Activities 委托到独立队列；工作区按 overlayfs / overlay / git worktree 三级回退隔离。验收门只出证据、判分权外置，口径跑前锁定、跑后逐格复算。</p>
-        <p class="entry__metrics">工作区 HEAD 复算，2026-11-02：1,211 commits · 258,283 LOC · 61 API routes · 162 test files · 76 guards</p>
-        <p class="entry__note">仓库保持私有，欢迎邮件交流或索取演示。线上控制台需登录、国内需代理，当前为空态；产品形态以介绍片为准。</p>
-        <p class="entry__links">
-          <a href="https://dizhenliang.github.io/assets/apex-agent-promo.mp4">介绍片 79.8s</a>
-          <a href="https://apexagent.cc.cd">在线体验（需登录）</a>
-          <a href="production.html">生产设施</a>
-          <a href="eval.html">评测方法</a>
-        </p>
-      </article>
+  <!-- ============ 04 METHOD ============ -->
+  <section class="section wrap" id="method" aria-labelledby="method-title">
+    <div class="section-head">
+      <span class="section-head__idx mono">04</span>
+      <div><h2 id="method-title">工作方式</h2><p>五条会自我纠错的纪律。</p></div>
+    </div>
+    <ol class="principles">
+      <li><span class="mono">01</span><div><strong>断言要能变红</strong><p>守卫写完必做红证：在源码副本上做八种改坏，逐条观察到变红才算过。永远不会失败的断言不是测试，是装饰。</p></div></li>
+      <li><span class="mono">02</span><div><strong>结构强制优于提示词祈祷</strong><p>写路径收敛在单文件，静态检查可证伪、零运行时成本；「请诚实」不构成契约。</p></div></li>
+      <li><span class="mono">03</span><div><strong>注释只当线索，不当证据</strong><p>判断「真的在跑」只认调用方计数；源码零调用、触发点为零，注释写着「每 30 秒在跑」也不算接线。</p></div></li>
+      <li><span class="mono">04</span><div><strong>数字先定计数法，再写文档</strong><p>同一范围单遍求和是 258,283 行，分段求和只剩 71,506；台账 206 行不等于 206 个结论，去重后只有 81 格。</p></div></li>
+      <li><span class="mono">05</span><div><strong>诚实面对统计效力</strong><p>每个范式只有六到七对配对样本，这些是方向性信号，不是可推广结论；没有样本量支撑的结论宁可不报。</p></div></li>
+    </ol>
+  </section>
 
-      <article class="entry">
-        <p class="entry__eyebrow">2025.07 – 至今 · 蔡司光学有限公司 · 数据分析工程师</p>
-        <h3 class="entry__title">端到端质量数据分析平台</h3>
-        <p class="entry__abstract">把各部门 Cpk / Ppk 口径与数据血缘收敛为单一事实来源，以别名映射统一口径；JSONB + GIN 宽表支持新指标零停机入库，异步增量切片只计算新增。看板刷新与人工审查由 10–20 分钟降至秒级，覆盖百万级测量记录。</p>
-        <p class="entry__links">
-          <a href="https://dizhenliang.github.io/assets/resume-engineer.pdf">简历中的完整项目描述</a>
-        </p>
-      </article>
-    </section>
+  <!-- ============ 05 ARCHIVE ============ -->
+  <section class="section wrap" id="archive" aria-labelledby="archive-title">
+    <div class="section-head">
+      <span class="section-head__idx mono">05</span>
+      <div><h2 id="archive-title">技术档案</h2><p>把上面的结论拆开讲的五个展开页：具体约束、失败边界与取证。</p></div>
+    </div>
+    <ul class="archive">
+      <li><span class="mono">A</span><a href="production.html"><strong>生产设施</strong><span>部署拓扑、故障域与观测分层</span></a></li>
+      <li><span class="mono">B</span><a href="deploy.html"><strong>部署全流程</strong><span>从零把整套栈拉起来，以及每一步为什么这样选</span></a></li>
+      <li><span class="mono">C</span><a href="optimize.html"><strong>优化方案</strong><span>优化不是调参，是换约束</span></a></li>
+      <li><span class="mono">D</span><a href="eval.html"><strong>评测全流程</strong><span>判分权外置、口径跑前锁定、未达即声明未达</span></a></li>
+      <li><span class="mono">E</span><a href="lessons.html"><strong>实操心得</strong><span>范式无关的方法：计数法、写通道、外部判据</span></a></li>
+    </ul>
+  </section>
 
-    <section aria-labelledby="method">
-      <h2 id="method">工作方式</h2>
-      <ol class="principles">
-        <li><strong>断言要能变红</strong> —— 一条永远不会失败的断言不是测试，是装饰；守卫写完必做红证。</li>
-        <li><strong>结构强制优于提示词祈祷</strong> —— 写路径收敛在单文件，静态检查可证伪、零运行时成本。</li>
-        <li><strong>注释只当线索，不当证据</strong> —— 判断「真的在跑」只认调用方计数，不认注释里的周期描述。</li>
-        <li><strong>数字先定计数法，再写进任何文档</strong> —— 同一范围单遍求和，避免口径不同造成的数量级差异。</li>
-        <li><strong>诚实面对统计效力</strong> —— 小样本结论只作方向性信号，没有样本量支撑的结论宁可不报。</li>
-      </ol>
-    </section>
-
-    <section aria-labelledby="archive">
-      <h2 id="archive">技术档案</h2>
-      <p class="section__lede">把上面的工作拆开讲的五个展开页：具体约束、失败边界与取舍。</p>
-      <ul class="archive">
-        <li><span class="k">生产设施</span><a href="production.html">部署拓扑、故障域与观测分层</a></li>
-        <li><span class="k">部署全流程</span><a href="deploy.html">从零把整套栈拉起来，以及每一步为什么这样选</a></li>
-        <li><span class="k">优化方案</span><a href="optimize.html">优化不是调参，是换约束</a></li>
-        <li><span class="k">评测全流程</span><a href="eval.html">判分权外置、口径跑前锁定、未达即声明未达</a></li>
-        <li><span class="k">实操心得</span><a href="lessons.html">范式无关的方法：计数法、写通道、外部判据</a></li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="education">
-      <h2 id="education">教育</h2>
+  <!-- ============ 06 EDUCATION + CONTACT ============ -->
+  <section class="section wrap" id="contact" aria-labelledby="contact-title">
+    <div class="section-head">
+      <span class="section-head__idx mono">06</span>
+      <div><h2 id="contact-title">教育与联系</h2></div>
+    </div>
+    <div class="closing">
       <div class="edu">
-        <span class="edu__school">Monash University</span>
-        <span class="edu__degree">计算机科学学士</span>
-        <span class="edu__period">2021/07 – 2025/04</span>
+        <span class="mono">EDUCATION</span>
+        <h3>Monash University</h3>
+        <p>计算机科学学士　·　2021/07 – 2025/04<br>澳大利亚八校联盟成员；2027 QS 世界大学排名第 31 位。</p>
       </div>
-    </section>
-
-    <section aria-labelledby="contact">
-      <h2 id="contact">联系</h2>
       <div class="contact">
+        <span class="mono">CONTACT</span>
         <p><strong>求职意向：</strong>AI 工程师 / AI 产品经理</p>
-        <p><strong>Email：</strong><a href="mailto:liangdizhen@qq.com">liangdizhen@qq.com</a>　<strong>GitHub：</strong><a href="https://github.com/DizhenLiang">@DizhenLiang</a></p>
-        <p><strong>简历：</strong><a href="https://dizhenliang.github.io/assets/resume-engineer.pdf">AI 工程师</a> · <a href="https://dizhenliang.github.io/assets/resume-pm.pdf">AI 产品经理</a>　<strong>介绍片：</strong><a href="https://dizhenliang.github.io/assets/apex-agent-promo.mp4">Apex Agent 79.8s</a></p>
+        <p><strong>Email：</strong><a href="mailto:liangdizhen@qq.com">liangdizhen@qq.com</a></p>
+        <p><strong>GitHub：</strong><a href="https://github.com/DizhenLiang">@DizhenLiang</a></p>
+        <p><strong>简历：</strong><a href="https://dizhenliang.github.io/assets/resume-engineer.pdf">工程师</a> · <a href="https://dizhenliang.github.io/assets/resume-pm.pdf">产品经理</a>　<strong>介绍片：</strong><a href="https://dizhenliang.github.io/assets/apex-agent-promo.mp4">Apex Agent 79.8s</a></p>
       </div>
-    </section>
+    </div>
+  </section>
 
-  </div>
 </main>
 
 <footer class="footer">
-  <div class="footer__inner">
-    © 2026 梁迪臻 · 版式参考 <a href="https://github.com/academicpages/academicpages.github.io">Academic Pages</a>（MIT）。<br>
-    项目仓库保持私有；公开的是架构事实、介绍片与体验入口。
+  <div class="wrap footer__inner">
+    <p>© 2026 梁迪臻　·　项目仓库保持私有；公开的是架构事实、介绍片与体验入口。</p>
   </div>
 </footer>
 
