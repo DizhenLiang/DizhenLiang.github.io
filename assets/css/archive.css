@@ -26,8 +26,8 @@
 /* ---------- hero ---------- */
 .archive-page .hero { padding: 0 0 1.6rem; }
 .archive-page .hero .grid {
-  display: grid; grid-template-columns: 1.04fr .96fr;
-  gap: 2.4rem; align-items: center;
+  display: grid; grid-template-columns: 1fr;
+  gap: 1.5rem; align-items: start;
 }
 .archive-page .eyebrow {
   font-family: var(--mono); font-size: 11px; letter-spacing: .16em;
@@ -81,8 +81,8 @@
 .archive-page .section { padding: 1.9rem 0; border-top: 1px solid var(--line); }
 .archive-page .section:first-of-type { border-top: none; }
 .archive-page .section-head {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem;
-  align-items: end; margin-bottom: 1.3rem;
+  display: grid; grid-template-columns: 1fr; gap: .35rem;
+  align-items: start; margin-bottom: 1.1rem;
 }
 .archive-page .overline {
   font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em;
@@ -112,7 +112,7 @@
 /* ---------- rows ---------- */
 .archive-page .rows { border-top: 1px solid var(--line); }
 .archive-page .row {
-  display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 1.3rem;
+  display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 1.1rem;
   padding: 13px 0; border-bottom: 1px solid var(--line); align-items: start;
 }
 .archive-page .row .rk { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--accent); padding-top: 2px; }
@@ -160,7 +160,7 @@
 }
 
 /* ---------- facts ---------- */
-.archive-page .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.archive-page .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .archive-page .fact { padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
 .archive-page .fact .v { font-family: var(--mono); font-size: clamp(19px, 2.4vw, 25px); font-weight: 600; color: var(--ink); line-height: 1.1; }
 .archive-page .fact .v .u { font-size: .5em; color: var(--mut); margin-left: 3px; }
@@ -231,3 +231,6 @@
 
 /* academic template ships a decorative Follow button; not used here */
 .author__urls-wrapper > button.btn--inverse { display: none; }
+
+/* keep long page titles from orphaning one short line */
+.page__title { text-wrap: balance; }
