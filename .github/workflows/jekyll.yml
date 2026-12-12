@@ -1,0 +1,8 @@
+name: Deploy Academic Pages template site to Pages
+on:
+  workflow_dispatch:
+jobs:
+  stub:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "dispatch stub; the selected ref carries the real workflow"
